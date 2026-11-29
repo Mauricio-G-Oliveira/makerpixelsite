@@ -9,6 +9,8 @@ const SITE_CONFIG = {
   emailContato: "contato@makerpixeltech.com.br",
   whatsappNumero: "5548984570272",
   whatsappFormatado: "(48) 98457-0272",
+  instagramUrl: "https://www.instagram.com/makerpixeltech/",
+  instagramUsuario: "@makerpixeltech",
   // Controle de ativação do botão "Entrar" no menu superior
   // Mude para true quando o app https://app.makerpixeltech.com.br estiver no ar
   mostrarBotaoEntrar: false,
