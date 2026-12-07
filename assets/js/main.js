@@ -58,6 +58,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const openWhatsAppUrl = (url) => {
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup || popup.closed || typeof popup.closed === 'undefined') {
+      window.location.href = url;
+    }
+  };
+
   /* -------------------------------------------------------------
      2. Menu Mobile Responsivo
      ------------------------------------------------------------- */
@@ -144,8 +151,8 @@ document.addEventListener('DOMContentLoaded', () => {
         fullText += `_(Atendimento direto com o desenvolvedor em Santa Catarina)_`;
 
         const encodedUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(fullText)}`;
-        window.open(encodedUrl, '_blank');
         waChatWindow.classList.add('hidden');
+        openWhatsAppUrl(encodedUrl);
       });
     }
   }
@@ -190,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `Outro (${howDownloadOther})` 
         : (howDownload || 'Não especificado');
 
-      const privacyCheck = document.getElementById('diag-privacy');
+      const privacyCheck = document.getElementById('diag-privacy') || document.getElementById('pilot-privacy');
       if (privacyCheck && !privacyCheck.checked) {
         alert('Por favor, confirme que leu e concorda com a Política de Privacidade.');
         privacyCheck.focus();
@@ -213,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
       text += `Olá Mauricio! Preenchi o formulário no site da MakerPixel e gostaria de participar do piloto para captura de NFC-e na SEF/SC.`;
 
       const encodedUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;
-      window.open(encodedUrl, '_blank');
+      openWhatsAppUrl(encodedUrl);
     });
   }
 
