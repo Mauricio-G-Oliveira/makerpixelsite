@@ -11,6 +11,7 @@ const SITE_CONFIG = {
   whatsappFormatado: "(48) 98457-0272",
   instagramUrl: "https://www.instagram.com/makerpixeltech/",
   instagramUsuario: "@makerpixeltech",
+  horarioAtendimento: "Segunda a sexta, das 08h às 18h",
   // Controle de ativação do botão "Entrar" no menu superior
   // Mude para true quando o app https://app.makerpixeltech.com.br estiver no ar
   mostrarBotaoEntrar: false,

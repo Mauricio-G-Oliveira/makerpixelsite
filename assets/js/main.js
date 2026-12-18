@@ -18,43 +18,40 @@ document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_BASE_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
   /* -------------------------------------------------------------
-     1.1 Configuração Central do Programa Piloto & Planos
-     (Altere datas e limites aqui facilmente)
+     1.1 Configuração Central da Oferta Comercial & Planos
+     (Sistema pronto para uso — Sem Piloto)
      ------------------------------------------------------------- */
-  window.PILOTO_CONFIG = {
-    status: 'Inscrições abertas para o programa piloto',
-    previsaoInicio: '1º trimestre de 2027',
-    badgeTexto: 'Inscrições abertas para o programa piloto • Início previsto: 1º trimestre de 2027'
-  };
-
   window.PLANOS_CENTRAL_CONTABIL = {
     essencial: {
       nome: 'Essencial',
-      descricao: 'Para contadores autônomos e pequenos escritórios que buscam segurança inicial.',
+      descricao: 'Para contadores autônomos e escritórios pequenos.',
       usuarios: 'Até 2 usuários',
       empresas: 'Até 30 empresas atendidas',
-      armazenamento: 'Histórico de 13 meses',
-      modulos: 'Todos os módulos da Central Contábil inclusos',
-      preco: 'Definido no fim do piloto'
+      armazenamento: 'Armazenamento de XMLs por 13 meses',
+      modulos: 'Todos os módulos da Central inclusos',
+      preco: 'R$ 149/mês',
+      implantacao: 'R$ 297 (em janeiro de 2027, R$ 148,50)'
     },
     escritorio: {
       nome: 'Escritório',
       destaque: true,
-      descricao: 'A melhor escolha para escritórios contábeis em crescimento na rotina fiscal.',
+      descricao: 'Para escritórios em expansão, até 80 empresas.',
       usuarios: 'Até 5 usuários',
       empresas: 'Até 80 empresas atendidas',
-      armazenamento: 'Histórico de 13 meses',
-      modulos: 'Todos os módulos da Central Contábil inclusos',
-      preco: 'Definido no fim do piloto'
+      armazenamento: 'Armazenamento de XMLs por 13 meses',
+      modulos: 'Todos os módulos da Central inclusos',
+      preco: 'R$ 249/mês',
+      implantacao: 'R$ 497 (em janeiro de 2027, R$ 248,50)'
     },
     escritorioPlus: {
       nome: 'Escritório+',
-      descricao: 'Para bancas contábeis de médio e grande porte com alto volume diário de NFC-e.',
+      descricao: 'Para carteiras maiores, com mais de 80 empresas.',
       usuarios: 'Usuários ilimitados',
       empresas: 'Mais de 80 empresas atendidas',
-      armazenamento: 'Histórico estendido personalizável',
-      modulos: 'Todos os módulos da Central Contábil inclusos',
-      preco: 'Sob consulta'
+      armazenamento: 'Armazenamento estendido',
+      modulos: 'Todos os módulos da Central inclusos',
+      preco: 'R$ 399/mês',
+      implantacao: 'R$ 797 (em janeiro de 2027, R$ 398,50)'
     }
   };
 
@@ -85,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -------------------------------------------------------------
-     3. Widget Flutuante do WhatsApp (Foco NotaSync)
+     3. Widget Flutuante do WhatsApp (MakerPixel)
      ------------------------------------------------------------- */
   const waToggleBtn = document.getElementById('wa-toggle-btn');
   const waChatWindow = document.getElementById('wa-chat-window');
@@ -138,17 +135,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const office = waOfficeInput ? waOfficeInput.value.trim() : '';
         const message = waMessageInput ? waMessageInput.value.trim() : '';
 
-        let fullText = `*CONTATO VIA SITE - MAKERPIXEL CONTÁBIL*\n`;
+        let fullText = `*CONTATO VIA SITE - MAKERPIXEL*\n`;
         fullText += `━━━━━━━━━━━━━━━━━━━━━\n`;
         if (name) fullText += `👤 *Nome:* ${name}\n`;
         if (office) fullText += `🏢 *Escritório:* ${office}\n`;
         if (message) {
-          fullText += `💬 *Mensagem / Dúvida:*\n${message}\n`;
+          fullText += `💬 *Mensagem:*\n${message}\n`;
         } else {
-          fullText += `💬 *Mensagem:* Olá Mauricio, gostaria de saber mais sobre o NotaSync (captura automática de NFC-e na SEF/SC) e o programa piloto!\n`;
+          fullText += `💬 *Mensagem:* Olá! Quero conhecer a Central Contábil e agendar uma demonstração de 10 minutos.\n`;
         }
         fullText += `━━━━━━━━━━━━━━━━━━━━━\n`;
-        fullText += `_(Atendimento direto com o desenvolvedor em Santa Catarina)_`;
+        fullText += `_(Atendimento MakerPixel • Santa Catarina)_`;
 
         const encodedUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(fullText)}`;
         waChatWindow.classList.add('hidden');
@@ -158,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -------------------------------------------------------------
-     4. Campo Condicional do Formulário Piloto ("Outro")
+     4. Campo Condicional do Formulário ("Outro")
      ------------------------------------------------------------- */
   const howDownloadSelect = document.getElementById('diag-how-download');
   const howDownloadOtherInput = document.getElementById('diag-how-download-other');
@@ -176,11 +173,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* -------------------------------------------------------------
-     5. Formulário do Programa Piloto NotaSync (#pilot-form)
+     5. Formulário de Demonstração & Contato (#demo-form / #pilot-form)
      ------------------------------------------------------------- */
-  const pilotForm = document.getElementById('pilot-form') || document.getElementById('accounting-diagnosis-form');
-  if (pilotForm) {
-    pilotForm.addEventListener('submit', (e) => {
+  const demoForm = document.getElementById('demo-form') || document.getElementById('pilot-form') || document.getElementById('accounting-diagnosis-form');
+  if (demoForm) {
+    demoForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const name = document.getElementById('diag-name')?.value.trim() || '';
@@ -204,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      let text = `*INSCRIÇÃO NO PROGRAMA PILOTO - NOTASYNC (SEF/SC)*\n`;
+      let text = `*AGENDAMENTO DE DEMONSTRAÇÃO - CENTRAL CONTÁBIL MAKERPIXEL*\n`;
       text += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
       text += `👤 *Responsável:* ${name}\n`;
       text += `🏢 *Escritório:* ${office}\n`;
@@ -214,10 +211,10 @@ document.addEventListener('DOMContentLoaded', () => {
       text += `💻 *Sistema Contábil Atual:* ${erp || 'Não informado'}\n`;
       text += `📥 *Como baixa NFC-e hoje:* ${downloadMethodStr}\n`;
       if (mainPain) {
-        text += `\n⚠️ *Maior Gargalo / Dor Hoje:*\n"${mainPain}"\n`;
+        text += `\n⚠️ *Maior Gargalo Hoje:*\n"${mainPain}"\n`;
       }
       text += `━━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
-      text += `Olá Mauricio! Preenchi o formulário no site da MakerPixel e gostaria de participar do piloto para captura de NFC-e na SEF/SC.`;
+      text += `Olá! Quero conhecer a Central Contábil e agendar uma demonstração de 10 minutos para o nosso escritório.`;
 
       const encodedUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`;
       openWhatsAppUrl(encodedUrl);

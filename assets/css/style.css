@@ -22,6 +22,8 @@
 /* Reset & Base */
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
   font-family: var(--font-body);
   background-color: var(--color-dark-bg);
   color: #f1f5f9;
@@ -29,6 +31,7 @@ html {
 
 body {
   overflow-x: hidden;
+  max-width: 100%;
   background-color: var(--color-dark-bg);
 }
 
